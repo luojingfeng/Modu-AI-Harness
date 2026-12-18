@@ -1,0 +1,13 @@
+[package]
+name = "modu-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+# Design constraint: core stays zero-IO.
+# No tokio / reqwest / serde — pure logic so tests run in microseconds,
+# and so modu, TUI, SDK, even WASM can reuse it.
+[dependencies]

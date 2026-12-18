@@ -1,0 +1,27 @@
+[package]
+name = "xtask"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+modu-core = { workspace = true }
+modu-provider = { workspace = true }
+modu-tools = { workspace = true }
+modu-cli = { workspace = true }
+modu-server = { workspace = true }
+modu-protocol = { workspace = true }
+futures = { workspace = true }
+tokio = { workspace = true }
+serde_json = { workspace = true }
+
+[[bin]]
+name = "mem-probe"
+path = "src/mem_probe.rs"
+
+[[bin]]
+name = "mem-live"
+path = "src/mem_live.rs"

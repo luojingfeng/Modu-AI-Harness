@@ -1,0 +1,56 @@
+name: Bug report
+description: Report something that is broken or behaves unexpectedly.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please **never paste API keys or secrets** into an issue.
+        For security vulnerabilities, use private reporting as described in SECURITY.md instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, including the actual and expected behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Commands, prompts, or configuration that reproduce the problem.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Modu version
+      description: Output of `modu --version` or the version shown in the TUI.
+    validations:
+      required: true
+  - type: dropdown
+    id: protocol
+    attributes:
+      label: Model protocol
+      options:
+        - Anthropic Messages
+        - OpenAI Chat Completions
+        - OpenAI Responses
+        - Other / not sure
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and Rust version
+      placeholder: macOS 15.2 (arm64), rustc 1.98.1
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or transcript excerpts
+      description: Relevant output with keys, tokens, and private data removed.
+      render: text

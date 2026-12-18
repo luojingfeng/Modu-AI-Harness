@@ -1,0 +1,71 @@
+[workspace]
+members = ["crates/core", "crates/protocol", "crates/provider", "crates/tools", "crates/cli", "crates/server", "crates/tui", "crates/xtask"]
+default-members = ["crates/core", "crates/protocol", "crates/provider", "crates/tools", "crates/cli", "crates/server", "crates/tui"]
+resolver = "3"
+
+[workspace.package]
+version = "0.5.9"
+edition = "2024"
+rust-version = "1.98.1"
+license = "PolyForm-Noncommercial-1.0.0"
+repository = "https://github.com/luojingfeng/Modu-AI-Harness"
+publish = false
+
+[workspace.dependencies]
+modu-core = { path = "crates/core" }
+modu-protocol = { path = "crates/protocol" }
+modu-provider = { path = "crates/provider" }
+modu-tools = { path = "crates/tools" }
+modu-cli = { path = "crates/cli" }
+modu-server = { path = "crates/server" }
+
+# `rc` lets `Arc<str>` serialize directly — the premise of zero-copy request
+# assembly: session text is `Arc<str>`, and assembling into the request and
+# wire format only bumps the refcount instead of copying the whole conversation
+# twice (see xtask mem-probe).
+serde = { version = "1", features = ["derive", "rc"] }
+base64 = "0.22"
+libc = "0.2"
+# `raw_value` lets tool arguments pass through as-is, without parsing into a
+# `Value` tree and serializing back — that tree is ~5× the original text, and
+# Anthropic only wants an object.
+serde_json = { version = "1", features = ["raw_value"] }
+# reqwest already depends on this; listing it lets us use Bytes as a zero-copy body
+bytes = "1"
+postcard = { version = "1", features = ["alloc"] }
+futures = "0.3"
+
+# tokio enables only the features we actually use: each extra feature slows
+# compile and grows the binary. worker_threads is set explicitly from core
+# count in main, not left at the default.
+tokio = { version = "1", default-features = false, features = [
+    "rt-multi-thread",
+    "macros",
+    "io-util",
+    # The ACP server reads/writes stdin/stdout; nobody outside cli needs this feature
+    "io-std",
+    "net",
+    "time",
+    "sync",
+    "signal",
+    "process",
+] }
+reqwest = { version = "0.12", default-features = false, features = [
+    "json",
+    "stream",
+    "rustls-tls",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Stay fast in development: core tests must finish within 1 second or the TDD cadence breaks
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2

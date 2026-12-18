@@ -1,0 +1,29 @@
+[package]
+name = "modu-tools"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+base64 = { workspace = true }
+modu-core = { workspace = true }
+serde_json = { workspace = true }
+serde = { workspace = true }
+sha2 = "0.10"
+tokio = { workspace = true }
+libc = "0.2"
+regex = "1"
+globset = "0.4"
+ignore = "0.4"
+# Networking tools ship their own client. **Deliberately not reusing
+# modu-provider's**: that one attaches x-api-key / Authorization on every
+# request, so using it to fetch arbitrary URLs would send the model API
+# key to third-party sites. An extra crate dependency is cheap compared
+# with leaking credentials.
+# Public sites may send gzip even when identity is requested. Reqwest must
+# decode it before the bounded UTF-8 check; workspace feature unification also
+# enables this decoder for the provider client.
+reqwest = { workspace = true, features = ["gzip"] }
