@@ -16,7 +16,7 @@ modu-protocol = { workspace = true }
 tokio = { workspace = true }
 futures = { workspace = true }
 postcard = { workspace = true }
-crossterm = { version = "0.28", features = ["event-stream"] }
+crossterm = { version = "0.29", features = ["event-stream"] }
 ratatui = { version = "0.29", default-features = false, features = ["crossterm"] }
 # Cursor position is terminal display width, not char count: CJK characters occupy two columns.
 # Same crate ratatui uses, so we do not pull in a second implementation.
