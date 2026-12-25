@@ -29,7 +29,7 @@ url = "2"
 modu-tui = { path = "../tui" }
 modu-protocol = { workspace = true }
 
-sha2 = "0.10"
+sha2 = "0.11"
 reqwest = { workspace = true }
 postcard = { workspace = true }
 
