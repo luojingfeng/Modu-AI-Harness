@@ -3533,11 +3533,14 @@ mod tests {
         );
         let args = serde_json::json!({"session_id":id,"action":"cancel"}).to_string();
         let stopped = Builtin::Process.execute(&call("Process", &args), &c).await;
-        let released = fd.as_ref().is_some_and(
+        let mut released = fd.as_ref().is_some_and(
             |fd| unsafe { libc::flock(fd.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } == 0,
         );
         if !released {
             tokio::time::sleep(Duration::from_millis(3100)).await;
+            released = fd.as_ref().is_some_and(
+                |fd| unsafe { libc::flock(fd.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } == 0,
+            );
         }
         assert!(ready && held, "fixture must actually hold its private FD");
         assert!(!stopped.is_error, "{}", stopped.content);

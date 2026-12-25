@@ -87,7 +87,7 @@ cargo run --locked --no-default-features --example live_probe -- /path/to/test.s
 | Windows x64 | 新增 Named Pipe 服务端与自动拉起；已交叉编译并在 Wine 下验证命名管道握手与 server 自动启动，Windows 真机 GUI/安装器仍待验收 |
 | Linux | Unix IPC 路径存在；完整 GUI/X11/Wayland 与打包需原机验收 |
 
-仍未完成 Diff 撤销/冲突合并视图、多 Agent 树、附件、拖动分栏、中文 IME 候选专项、完整读屏验收及三平台公开签名发布。Diff 超过 8 MiB、100000 行、单行 32 KiB 或 15 秒会明确报错，不冒充完整显示。仓库根 CI 的 `desktop app (macOS)` 任务运行本目录的 fmt、clippy 与测试；`ci/native.yml` 是尚未启用的三平台构建模板。
+仍未完成 Diff 撤销/冲突合并视图、多 Agent 树、附件、拖动分栏、中文 IME 候选专项、完整读屏验收及三平台公开签名发布。Diff 超过 8 MiB、100000 行、单行 32 KiB 或 15 秒会明确报错，不冒充完整显示。现有 CI 是模板，尚未启用远端工作流。
 
 当前交付是 macOS 已验证版本和 Windows 交叉编译版本（未做 Microsoft 代码签名/公证）；Windows 版尚未在 Windows 真机完成 GUI 验收。`block 0.1.6` 上游 future-incompatibility 警告待依赖升级处理。
 
