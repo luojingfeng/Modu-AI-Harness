@@ -1,0 +1,6 @@
+/target/
+/dist/
+/qa/*.log
+__pycache__/
+*.pyc
+

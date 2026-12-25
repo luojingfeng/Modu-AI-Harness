@@ -1,0 +1,39 @@
+[package]
+name = "modu-app"
+version = "0.2.0"
+edition = "2024"
+publish = false
+
+# 独立工作区：桌面依赖不进入 harness 的默认构建。
+[workspace]
+exclude = ["vendor/gpui-base", "vendor/gpui-pre-windows"]
+
+[patch.crates-io]
+gpui-base = { path = "vendor/gpui-base" }
+gpui-pre-windows = { path = "vendor/gpui-pre-windows" }
+
+[features]
+default = ["desktop"]
+desktop = ["dep:gpui-kit"]
+
+[dependencies]
+gpui-kit = { version = "=0.6.6", optional = true, features = ["tree-sitter-rust", "tree-sitter-bash", "tree-sitter-python", "tree-sitter-javascript", "tree-sitter-typescript"] }
+modu-protocol = { path = "../crates/protocol" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+postcard = { version = "1", features = ["alloc"] }
+tokio = { version = "1", features = ["rt", "net", "sync", "time", "io-util", "macros"] }
+async-channel = "2"
+directories = "6"
+url = "2"
+
+[[bin]]
+name = "modu-app"
+path = "src/main.rs"
+required-features = ["desktop"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"

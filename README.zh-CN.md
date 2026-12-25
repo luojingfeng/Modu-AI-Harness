@@ -48,6 +48,8 @@ OpenAI 兼容的模型端点，并提供功能完整的终端界面、多会话�
   工具只追加），自动上下文压缩，以及按会话统计用量与缓存命中。
 - **会话。** 追加式会话日志、恢复会话、`/undo` 恢复文件、子代理过程落盘。
 - **ACP 服务端。** 实现 Agent Client Protocol，可被编辑器或外部编排器驱动。
+- **桌面客户端。** `app/` 提供 Rust + GPUI 原生桌面客户端（`modu-app`），通过本地套接字连接
+  `modu-server`，复用同一套模型档案、项目与权限配置。见 [app/README.md](app/README.md)。
 
 ## 对比数据（Benchmark）
 
@@ -74,7 +76,7 @@ OpenAI 兼容的模型端点，并提供功能完整的终端界面、多会话�
 
 ## 仓库结构
 
-| Crate | 职责 |
+| 目录 | 职责 |
 |---|---|
 | `crates/core` | 零 I/O 的代理逻辑：历史、压缩、缓存计费、权限、goal/loop 状态机、swarm、任务图、技能 |
 | `crates/protocol` | `Op` / `Event` 消息模型与帧编解码 |
@@ -84,6 +86,7 @@ OpenAI 兼容的模型端点，并提供功能完整的终端界面、多会话�
 | `crates/server` | 基于 Unix socket 的会话宿主；产出 `modu-server` |
 | `crates/tui` | 终端界面（ratatui/crossterm）；产出 `modu-tui` |
 | `crates/xtask` | 内存基准探针（`mem-probe`、`mem-live`） |
+| `app` | 原生 GPUI 桌面客户端（`modu-app`），独立 Cargo workspace，复用 `modu-protocol` |
 
 ## 环境要求
 
@@ -134,6 +137,18 @@ OpenAI Chat Completions）；可用 `MODU_PROTOCOL=anthropic|openai|responses` �
 （默认）表示无人连接时自动放行本应请求批准的操作并记录日志；`--approvals=ask`
 则改为拒绝并记录。
 
+### 桌面客户端
+
+`app/` 是独立的 Cargo workspace，桌面端（GPUI）依赖不会进入 harness 默认构建。
+先在仓库根目录构建 `modu-server`，再运行原生客户端：
+
+```sh
+cd app
+cargo run --release --locked -- --workspace /absolute/project
+```
+
+打包、平台状态与验证细节见 [app/README.md](app/README.md)。
+
 ## 配置与项目文件
 
 | 内容 | 位置 |
@@ -172,6 +187,7 @@ OpenAI Chat Completions）；可用 `MODU_PROTOCOL=anthropic|openai|responses` �
 - [docs/zh-CN/goal.md](docs/zh-CN/goal.md) — `/goal` 与 `/research` 循环（英文：[docs/goal.md](docs/goal.md)）
 - [docs/zh-CN/mcp.md](docs/zh-CN/mcp.md) — MCP 客户端配置、传输、认证与能力（英文：[docs/mcp.md](docs/mcp.md)）
 - [docs/zh-CN/subagents.md](docs/zh-CN/subagents.md) — 子代理名额、类型、后台模式、hooks（英文：[docs/subagents.md](docs/subagents.md)）
+- [app/README.md](app/README.md) — 原生 GPUI 桌面客户端：功能、打包与平台状态
 - [docs/designs/architecture-v0.1.md](docs/designs/architecture-v0.1.md) — 架构总览
 - [docs/designs/tui-design.md](docs/designs/tui-design.md) — TUI 设计约束
 
@@ -181,6 +197,15 @@ OpenAI Chat Completions）；可用 `MODU_PROTOCOL=anthropic|openai|responses` �
 cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace --no-fail-fast
+```
+
+桌面客户端是独立 workspace，单独执行检查：
+
+```sh
+cd app
+cargo fmt --all --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
 ```
 
 少数测试刻意标为 `#[ignore]`（例如渲染截图转储），部分沙箱测试仅在 macOS 运行。

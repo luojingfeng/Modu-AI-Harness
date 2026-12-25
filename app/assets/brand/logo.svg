@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="30 42 1313 1313" fill="none">
+  <title>Modu AI Harness</title>
+  <desc>Original architectural mark reconstructed as vector paths, with blue-to-cyan gradients and transparent negative space.</desc>
+  <defs>
+    <linearGradient id="left" x1="144" y1="326" x2="323" y2="1016" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#031d4b"/><stop offset="1" stop-color="#0055ff"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="250" y1="556" x2="982" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0050ff"/><stop offset="1" stop-color="#00e8ee"/>
+    </linearGradient>
+    <linearGradient id="right" x1="1005" y1="54" x2="1341" y2="1062" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0032c8"/><stop offset="0.55" stop-color="#008fff"/><stop offset="1" stop-color="#53fff1"/>
+    </linearGradient>
+    <linearGradient id="base" x1="600" y1="484" x2="790" y2="1063" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#031d4b"/><stop offset="1" stop-color="#008dff"/>
+    </linearGradient>
+    <linearGradient id="pillar" x1="1038" y1="556" x2="1200" y2="1062" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#032559"/><stop offset="0.65" stop-color="#005cff"/><stop offset="1" stop-color="#00cceb"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0 140)">
+    <path fill="url(#left)" d="M144 326 375 469 323 607 323 980 144 1016Z"/>
+    <path fill="url(#roof)" d="M250 556 982 54 982 468 548 752Z"/>
+    <path fill="url(#right)" d="M1005 54 1341 281 1341 1062 1223 1062 1223 652 1147 600 1147 357 1005 452Z"/>
+    <path fill="url(#base)" d="M32 1063 771 918 771 637 1006 484 1006 1063Z"/>
+    <path fill="url(#pillar)" d="M1038 556 1200 666 1200 1062 1038 1062Z"/>
+  </g>
+</svg>

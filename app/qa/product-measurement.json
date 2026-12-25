@@ -1,0 +1,10 @@
+{
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "exit_code": 0,
+  "elapsed_seconds": 6.245,
+  "sampled_peak_rss_mib": 119.14,
+  "samples": 55,
+  "stderr": "FIRST_RENDER_REQUEST_MS=135\nSMOKE: theme=dark messages=256 bytes=40448 stopped=true\n",
+  "stdout": "",
+  "scope": "UI process only; warm/uncontrolled filesystem cache; RSS excludes separately reported GPU allocation; not first-paint timing"
+}
