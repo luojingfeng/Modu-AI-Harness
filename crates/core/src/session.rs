@@ -389,10 +389,11 @@ impl Session {
         // Window pressure (including a local request-size rejection) needs a
         // legal smaller request regardless of projected price or time payoff.
         if trigger != CompactionTrigger::WindowPressure {
-            let worthwhile = self.latency_compaction.map_or_else(
-                || payoff >= self.policy.min_payoff_tokens,
-                |estimate| estimate.worthwhile(tokens_to_summarize),
-            );
+            let worthwhile = self
+                .latency_compaction
+                .map_or(payoff >= self.policy.min_payoff_tokens, |estimate| {
+                    estimate.worthwhile(tokens_to_summarize)
+                });
             if !worthwhile {
                 return None;
             }

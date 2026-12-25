@@ -296,7 +296,7 @@ impl GrowthTracker {
     /// At the current growth rate, how many turns remaining space can still cover.
     pub fn turns_until_full(&self, remaining_tokens: u64) -> Option<f64> {
         let per_turn = self.per_turn_tokens()?;
-        (per_turn > 0.0).then(|| remaining_tokens as f64 / per_turn)
+        (per_turn > 0.0).then_some(remaining_tokens as f64 / per_turn)
     }
 
     /// Whether to compact early within `lookahead_turns`.

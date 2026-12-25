@@ -1237,6 +1237,56 @@ impl Event {
     }
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QuestionOption {
+    pub label: String,
+    #[serde(default)]
+    pub description: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct UserQuestion {
+    pub id: String,
+    pub question: String,
+    pub options: Vec<QuestionOption>,
+    #[serde(default)]
+    pub multi_select: bool,
+    /// 自由输入题（MCP elicitation 的文本/数字字段）：没有选项，答案在
+    /// [`QuestionAnswer::texts`]。
+    #[serde(default)]
+    pub text: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QuestionPrompt {
+    pub questions: Vec<UserQuestion>,
+    /// 发起提问的子代理；主会话自己发起时为 `None`。
+    #[serde(default)]
+    pub agent: Option<AgentTag>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QuestionAnswer {
+    pub selections: Vec<Vec<usize>>,
+    pub cancelled: bool,
+    /// 与题目一一对应；选择题为空串。
+    #[serde(default)]
+    pub texts: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SessionSummary {
+    pub id: String,
+    pub title: String,
+    pub cwd: String,
+    pub model: String,
+    pub updated_at_ms: u64,
+}
+
+fn default_root_limit() -> u32 {
+    3
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1676,54 +1726,4 @@ mod tests {
         let back: Op = postcard::from_bytes(&bytes).unwrap();
         assert_eq!(op, back);
     }
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct QuestionOption {
-    pub label: String,
-    #[serde(default)]
-    pub description: String,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct UserQuestion {
-    pub id: String,
-    pub question: String,
-    pub options: Vec<QuestionOption>,
-    #[serde(default)]
-    pub multi_select: bool,
-    /// 自由输入题（MCP elicitation 的文本/数字字段）：没有选项，答案在
-    /// [`QuestionAnswer::texts`]。
-    #[serde(default)]
-    pub text: bool,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct QuestionPrompt {
-    pub questions: Vec<UserQuestion>,
-    /// 发起提问的子代理；主会话自己发起时为 `None`。
-    #[serde(default)]
-    pub agent: Option<AgentTag>,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct QuestionAnswer {
-    pub selections: Vec<Vec<usize>>,
-    pub cancelled: bool,
-    /// 与题目一一对应；选择题为空串。
-    #[serde(default)]
-    pub texts: Vec<String>,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct SessionSummary {
-    pub id: String,
-    pub title: String,
-    pub cwd: String,
-    pub model: String,
-    pub updated_at_ms: u64,
-}
-
-fn default_root_limit() -> u32 {
-    3
 }
